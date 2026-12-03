@@ -1,12 +1,11 @@
 import allure
-from selenium.webdriver.support import expected_conditions as EC
 
+from constants import SCOOTER_URL
 from locators.main_page_locators import MainPageLocators
 from pages.base_page import BasePage
 
 
 class MainPage(BasePage):
-    URL = "https://qa-scooter.education-services.ru/"
     ORDER_BUTTONS = {
         "верхняя": MainPageLocators.TOP_ORDER_BUTTON,
         "нижняя": MainPageLocators.BOTTOM_ORDER_BUTTON,
@@ -14,7 +13,7 @@ class MainPage(BasePage):
 
     @allure.step("Открыть главную страницу «Самоката»")
     def open(self):
-        self.driver.get(self.URL)
+        self.open_url(SCOOTER_URL)
 
     @allure.step("Нажать «Заказать» ({position} кнопка)")
     def start_order(self, position):
@@ -37,5 +36,5 @@ class MainPage(BasePage):
 
     @allure.step("Проверить адрес главной страницы и раздел вопросов")
     def is_open(self):
-        self.wait.until(EC.url_to_be(self.URL))
+        self.wait_for_url(SCOOTER_URL)
         return self.visible_element(MainPageLocators.FAQ_TITLE).is_displayed()

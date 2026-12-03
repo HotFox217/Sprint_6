@@ -27,5 +27,5 @@ def main_page(driver):
 def order_page(main_page, driver):
     main_page.start_order("верхняя")
     page = OrderPage(driver)
-    assert page.is_open()
+    page.wait_for_customer_form()
     return page

@@ -1,5 +1,6 @@
 import allure
 
+from constants import DZEN_URL
 from pages.dzen_page import DzenPage
 
 
@@ -15,5 +16,5 @@ class TestLogoNavigation:
         order_page.open_yandex_in_new_window()
         dzen_page = DzenPage(driver)
         assert dzen_page.is_open(), (
-            f"Ожидали {DzenPage.URL}, в новом окне открылась {dzen_page.get_page_address()}"
+            f"Ожидали {DZEN_URL}, в новом окне открылась {dzen_page.get_page_address()}"
         )

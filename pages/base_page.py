@@ -1,3 +1,5 @@
+from urllib.parse import urlsplit
+
 import allure
 from selenium.common.exceptions import ElementClickInterceptedException
 from selenium.webdriver.support import expected_conditions as EC
@@ -10,6 +12,24 @@ class BasePage:
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
+
+    def open_url(self, url):
+        self.driver.get(url)
+
+    def wait_for_url(self, url):
+        self.wait.until(EC.url_to_be(url))
+
+    def get_page_address(self):
+        url = urlsplit(self.driver.current_url)
+        return f"{url.scheme}://{url.netloc}{url.path}"
+
+    def wait_for_page_address(self, url, timeout):
+        WebDriverWait(self.driver, timeout).until(
+            lambda _: self.get_page_address() == url
+        )
+
+    def wait_until_hidden(self, locator):
+        self.wait.until(EC.invisibility_of_element_located(locator))
 
     def visible_element(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))

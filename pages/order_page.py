@@ -1,15 +1,14 @@
 import allure
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support import expected_conditions as EC
 
 from locators.order_page_locators import OrderPageLocators as Locators
 from pages.base_page import BasePage
 
 
 class OrderPage(BasePage):
-    @allure.step("Проверить, что открылась форма получателя")
-    def is_open(self):
-        return self.visible_element(Locators.FIRST_NAME).is_displayed()
+    @allure.step("Дождаться появления формы получателя")
+    def wait_for_customer_form(self):
+        self.visible_element(Locators.FIRST_NAME)
 
     @allure.step("Заполнить данные получателя и перейти к аренде")
     def fill_customer(self, first_name, last_name, address, metro, phone):
@@ -34,7 +33,7 @@ class OrderPage(BasePage):
     def confirm_order(self):
         self.click(Locators.ORDER_BUTTON)
         self.click(Locators.CONFIRM_BUTTON)
-        self.wait.until(EC.invisibility_of_element_located(Locators.CONFIRM_BUTTON))
+        self.wait_until_hidden(Locators.CONFIRM_BUTTON)
 
     @allure.step("Прочитать сообщение о результате заказа")
     def get_order_message(self):
