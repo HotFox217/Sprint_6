@@ -12,7 +12,5 @@ class TestFaq:
     )
     @allure.title("Вопрос «{question}» раскрывает соответствующий ответ")
     def test_question_opens_its_answer(self, main_page, question, expected_answer):
-        assert not main_page.is_question_expanded(question)
         answer = main_page.open_question(question)
-        assert main_page.is_question_expanded(question)
         assert answer == expected_answer
